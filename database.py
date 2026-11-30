@@ -14,3 +14,14 @@ def load_data(file_path):
     except (json.JSONDecodeError,OSError):
         print('peringatan : ',file_path.name,'kosong')
         return []
+def save_data(file_path, data):
+    with file_path.open("w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4,ensure_ascii=False)
+def get_product():
+    return load_data(PRODUCT_FILE)
+def save_product(product):
+    save_data(PRODUCT_FILE,product)
+def transaksi_get():
+    return load_data(TRANSAKSI_PRODUCT)
+def transaksi_save(transaksi):
+    save_data(TRANSAKSI_PRODUCT,transaksi)
