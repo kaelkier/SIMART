@@ -1,0 +1,16 @@
+[
+    {
+        "kode": "1212",
+        "nama": "azz",
+        "jumlah barang": 12,
+        "harga": 12
+    },
+    {
+        "kode": [
+            "SPT-02"
+        ],
+        "nama": "azzas",
+        "jumlah barang": 12,
+        "harga": 30
+    }
+]
