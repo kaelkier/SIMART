@@ -17,7 +17,7 @@ def tampilkan_product(product):
       return
    print("\n" + "=" * 75)
     # :<8 artinya rata kiri dengan lebar 8 karakter, :>10 artinya rata kanan lebar 10
-   print(f"{'KODE':<8} | {'NAMA PRODUK':<18} | {'STOK':<6} | {'HARGA':<12} | {'DESKRIPSI'}")
+   print(f"{'KODE':<8} | {'NAMA PRODUK':<18} | {'STOK':<6} | {'HARGA':<12} ")
    print("-" * 75)
    for item in product:
         kode = item.get("kode", "-")
@@ -29,25 +29,40 @@ def tampilkan_product(product):
       
 
 def tambah_product():
-     product=get_product()
-     kode_terpakai = {item["kode"] for item in product}
-     nama_terpakai = {item["nama"].strip().lower() for item in product}
-     nama_product=input('masukan nama produk : ').strip()
-     jumlah_product=int(input('masukan jumlah produk : '))
-     harga_product=int(input('masukan harga produk : '))
-     if nama_product.lower() in nama_terpakai:
-        print('gagal memasukan produk',nama_product)
-        return
-     kode_product=buat_banyak_kode(kode_terpakai)
-     product.append({
-        "kode":kode_product,
-        "nama":nama_product,
-        "jumlah barang":jumlah_product,
-        "harga":harga_product
-        })
-     save_product(product)
-     print(nama_product,'bisa masuk')
-     return product
+     while True:
+      product=get_product()
+
+      kode_terpakai = {item["kode"] for item in product}
+      nama_terpakai = {item["nama"].strip().lower() for item in product}
+      nama_product=input('masukan nama produk : ').strip()
+      try:
+       jumlah_product=int(input('masukan jumlah produk : '))
+       if jumlah_product<=0:
+          print('jumlah produk tidak boleh dibawah 0!')
+          break   
+      except ValueError:
+              print("Input harus berupa angka!")
+              continue
+      try:
+        harga_product=int(input('masukan harga produk : '))
+        if harga_product<=0:
+           print('harga tidak boleh dibawah 0!')
+      except ValueError:
+         print('harga harus angka!')
+
+      if nama_product.lower() in nama_terpakai:
+         print('gagal memasukan produk',nama_product)
+         return
+      kode_product=buat_banyak_kode(kode_terpakai)
+      product.append({
+         "kode":kode_product,
+         "nama":nama_product,
+         "jumlah barang":jumlah_product,
+         "harga":harga_product
+         })
+      save_product(product)
+      print(nama_product,'bisa masuk')
+      return product
 
 def edit_product():
    product=get_product()
@@ -105,7 +120,7 @@ def menu_produk():
       print('='*20)
       print('Selamat datang di bagian Produk','\n1.Tambah produk\n2.tampilkan produk\n3.edit produk\n4.hapus produk')
       try:
-         panggil=int(input('Pilih opsi [1/2/3/4] : '))
+         panggil=int(input('Pilih opsi [1/2/3/4/5] : '))
       except ValueError:
          print("Input harus berupa angka!")
          continue
@@ -117,6 +132,10 @@ def menu_produk():
          edit_product()
       elif panggil==4:
          hapus_product()
+      elif panggil==5:
+         print('kembali kemenu awal')
+         break
+         
       else:
          print('gagal masuk anda salah input')   
          
