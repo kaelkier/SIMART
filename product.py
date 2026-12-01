@@ -100,6 +100,17 @@ def hapus_product():
            print('Batal menghapus produk')
            return
       else:print('Produk tidak ditemukan')
-
-
+print('='*20)
+print('Selamat datang di bagian Produk','\n1.Tambah produk\n2.tampilkan produk\n3.edit produk\n4.hapus produk')
+panggil=int(input('Pilih opsi [1/2/3/4] : '))
+if panggil==1:
+   tambah_product()
+elif panggil==2:
+   tampilkan_product()
+elif panggil==3:
+   edit_product()
+elif panggil==4:
+   hapus_product()
+else:
+   print('gagal masuk anda salah input')   
          
