@@ -48,7 +48,7 @@ def tambah_product():
      save_product(product)
      print(nama_product,'bisa masuk')
      return product
-#kode_product,nama_product,jumlah_product,harga_product=tambah_product()
+
 def edit_product():
    product=get_product()
    tampilkan_product(product)
