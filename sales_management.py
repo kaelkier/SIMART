@@ -1,21 +1,10 @@
-import pandas as pd
-produk = {
-    "NO": [1,2,3,4],
-    "KODE": ["P001", "P002", "P003", "P004"],
-    "NAMA BARANG": ["Indomie", "Aqua", "Roti", "Susu"],
-    "HARGA": [3000, 5000, 7000, 10000]
-    
-}
-
-data_produk = pd.DataFrame(produk)
-
 def menu():
     while True:
         print("===========================================")
         print("SUBMENU SALES MANAGEMENT".center(43))
         print("===========================================")
-        print("1. Transaksi")
-        print("2. Keluar")
+        print("[1] Transaksi")
+        print("[2] Keluar")
         print("===========================================")
 
         try:
@@ -26,9 +15,12 @@ def menu():
 
         if pilihan == 1:
             print("===========================================")
-            print("Daftar Produk".center(43))
-            print("===========================================")
-            print(data_produk.to_string(index=False))
+            print(" NO  KODE    PRODUK      HARGA")
+            print("="*43)
+            print("[1]  P001    Indo        Rp.00000")
+            print("[2]  P002    jerman      Rp.00000")
+            print("[3]  P003    prancis     Rp.00000")
+            print("[4]  P004    nigeria     Rp.00000")
             print("===========================================")
 
             total = 0
@@ -36,16 +28,16 @@ def menu():
             while True:
                 kode = input("Input Kode Produk :")
                 if kode == "P001":
-                    nama = "Indomie"
+                    nama = "Indo"
                     harga = 3000
                 elif kode == "P002":
-                    nama = "Aqua"
+                    nama = "jerman"
                     harga = 5000
                 elif pilihan == "P003":
-                    nama = "Roti"
+                    nama = "prancis"
                     harga = 7000
                 elif pilihan == "P004":
-                    nama = "Susu"
+                    nama = "nigeria"
                     harga = 10000
                 else:
                     print("Kode Produk Tidak Valid!")
@@ -58,13 +50,20 @@ def menu():
                 print("Harga        : Rp.",harga)
                 print("Jumlah beli  :",jumlah)
                 print("Subtotal     : Rp.",subtotal)
+                print("="*43)
 
                 total = total + subtotal
 
-                selesai = input("Ketik benar jika sudah sesuai :")
+                selesai = input("Apakah sudah sesuai? (benar/salah) :")
+
 
                 if selesai == "benar":
-                    break
+                    tambah_produk = input("Tambah Produk lagi? (ya/tidak):")
+                    if tambah_produk == "ya":
+                        continue
+
+                    else:
+                        break
 
             print("="*44)  
             print("TOTAL BELANJA".center(43))
@@ -92,3 +91,5 @@ def menu():
 
         else:
             print("Submenu tidak valid")
+
+menu()
