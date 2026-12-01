@@ -106,7 +106,7 @@ def hapus_product():
                 '\njumlah barang adalah   :',item["jumlah barang"],
                 '\nharga barangnya adalah :',item["harga"]
                         )
-          konfirmasi=input('apakah anda yakin menghapus [Y/N] : ')
+          konfirmasi=input('apakah anda yakin menghapus [Y/N] : ').upper()
           if konfirmasi=="Y":
              product.remove(item)
              save_product(product)
