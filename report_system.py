@@ -28,15 +28,15 @@ def ubah_ke_baris_csv(riwayat):
     for trx in riwayat: 
         for item in trx["items"]:
             baris.append([
-                trx["transaksi_id"],
+                trx["id_transaksi"],
                 trx["tanggal"],
-                item["kode_produk"],
-                item["nama_produk"],
+                item["kode"],
+                item["nama"],
                 item["harga"],
-                item["jumlah"],
+                item["qty"],
                 item["subtotal"],
-                trx["total_transaksi"],
-                trx["pembayaran"],
+                trx["total"],
+                trx["bayar"],
                 trx["kembalian"]
             ])
     return baris
