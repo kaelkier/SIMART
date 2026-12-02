@@ -1,28 +1,3 @@
-def menu():
-    while True:
-        print("===========================================")
-        print("SUBMENU SALES MANAGEMENT".center(43))
-        print("===========================================")
-        print("[1] Transaksi")
-        print("[2] Keluar")
-        print("===========================================")
-
-        try:
-            pilihan = int(input("Pilih menu utama: "))
-        except ValueError:
-            print("Input harus berupa angka!")
-            continue
-
-        if pilihan == 1:
-            # Fungsi untuk transaksi
-            buat_transaksi()
-        elif pilihan == 2:
-            print("Keluar dari Sales management")
-            break
-        else:
-            print("Input tidak valid")
-
-#fungsi transaksi
 from datetime import datetime
 import random
 import string
@@ -158,4 +133,28 @@ def buat_transaksi():
     print(f"Tunai        : Rp{uang_bayar:,}")
     print(f"Kembalian    : Rp{kembalian:,}")
     print("============================================")
-     
+    
+def menu():
+    while True:
+        print("===========================================")
+        print("SUBMENU SALES MANAGEMENT".center(43))
+        print("===========================================")
+        print("[1] Transaksi")
+        print("[2] Keluar")
+        print("===========================================")
+
+        try:
+            pilihan = int(input("Pilih menu utama: "))
+        except ValueError:
+            print("Input harus berupa angka!")
+            continue
+
+        if pilihan == 1:
+            # Fungsi untuk transaksi
+            buat_transaksi()
+        elif pilihan == 2:
+            print("Keluar dari Sales management")
+            break
+        else:
+            print("Input tidak valid")
+
