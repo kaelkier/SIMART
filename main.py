@@ -1,3 +1,6 @@
+import product as produckManagement
+import sales_management
+import report_system
 
 def main():
     while True:
@@ -17,19 +20,15 @@ def main():
             continue
 
         if pilihan == 1:
-            # ini untuk function produk management! 
-            # perlu modul dari azam
-            pass
+            produckManagement.menu_produk()
         elif pilihan == 2:
-            # ini untuk function sales management!
-            # perlu modul dari paris
-            pass
+            sales_management.menu()
         elif pilihan == 3:
-            # ini untuk function report system!
-            # perlu bagian fino
-            pass
+            report_system.menu_report()
         elif pilihan == 4:
             print("Terima kasih! Program ditutup.")
             break
         else:
             print("Pilihan tidak valid, silakan coba lagi!")
+
+main()
