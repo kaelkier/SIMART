@@ -40,7 +40,7 @@ def buat_transaksi():
 
         # Cek total barang di keranjang agar tidak melebihi stok
         qty_di_keranjang = sum(item["qty"] for item in keranjang if item["kode"] == produk["kode"])
-        sisa_stok = produk["stok"] - qty_di_keranjang
+        sisa_stok = produk["stock"] - qty_di_keranjang
 
         if sisa_stok <= 0:
             print(f"Stok '{produk['nama']}' habis atau sudah masuk semua ke keranjang!")
@@ -102,7 +102,7 @@ def buat_transaksi():
     for item in keranjang:
         produk = cari_produk(products, item["kode"])
         if produk:
-            produk["stok"] -= item["qty"]
+            produk["stock"] -= item["qty"]
     save_product(products)
 
     # Simpan riwayat transaksi ke transaksi.json
