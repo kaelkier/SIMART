@@ -4,26 +4,20 @@ from pathlib import Path
 from database import transaksi_get
 
 BASE_DIR = Path(__file__).resolve().parent
-CSV_FILE = BASE_DIR / "laporan_transaksi.csv"
+CSV_FILE = BASE_DIR / "laporan_penjualan.csv"
 
 KOLOM_CVS = [
-    "transaksi_id",
+    "id_transaksi",
     "tanggal",
-    "kode produk",
-    "nama produk",
+    "kode",
+    "nama",
     "harga",
-    "jumlah",
+    "qty",
     "subtotal",
-    "total transaksi",
-    "pembayaran",
+    "total",
+    "bayar",
     "kembalian"
 ]
-
-
-def ambil_riwayat_transaksi():
-    # ambil riwayat transaksi. Mengembalikan list kosong jika belum ada transaksi
-    return transaksi_get()
-
 
 def ubah_ke_baris_csv(riwayat):
     """Mengubah riwayat transaksi menjadi baris CSV: satu baris = satu item produk.
@@ -52,7 +46,7 @@ def eksport_csv():
     
     Mengembalikan True jika berhasil, False jika atau tida ada data.
     """
-    riwayat = ambil_riwayat_transaksi()
+    riwayat = transaksi_get()
     if not riwayat:
         print("Belum terdapat data transaksi, tidak ada yang bisa di eksport.")
         return False
