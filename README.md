@@ -28,11 +28,12 @@ Program dirancang secara modular agar logika data, fitur operasional, dan naviga
 ```text
 simart/
 ├── main.py                  # Titik masuk utama & navigasi menu pusat
-├── data.py                  # Manajemen baca/tulis data (JSON)
+├── database.py                  # Manajemen baca/tulis data (JSON)
 ├── product_management.py    # Modul CRUD produk dan kode unik
 ├── sales_management.py      # Modul kasir
 ├── report_system.py         # Modul ringkasan laporan & export CSV
-├── database.json            # File penyimpanan data produk & transaksi (otomatis dibuat)
+├── transaksi.json           # File penyimpanan hasil transaksi (otomatis dibuat)
+├── product.json             # File penyimpanan data produk (otomatis dibuat)
 └── README.md                # Dokumentasi proyek
 ```
 
