@@ -2,6 +2,7 @@ from datetime import datetime
 import random
 import string
 from database import get_product, save_product, transaksi_get, transaksi_save
+from product import tampilkan_product
 
 def generate_id_transaksi(transactions):
     id_terpakai = {trx["id_transaksi"] for trx in transactions}
@@ -29,6 +30,7 @@ def buat_transaksi():
     print("Ketik 'SELESAI' pada kode produk jika sudah selesai memilih barang.")
 
     while True:
+        tampilkan_product(products)
         kode = input("\nMasukkan Kode Produk: ").strip().upper()
         if kode == "SELESAI":
             break
